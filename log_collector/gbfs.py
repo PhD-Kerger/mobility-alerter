@@ -133,6 +133,9 @@ class GBFSLogCollector:
                 ):
                     continue
                 if date in line:
+                    feed_marker = 'feed":"'
+                    if feed_marker not in line:
+                        continue
                     # get the operator name between []
                     try:
                         operator_name = line.split("[")[1].split("]")[0]
@@ -141,7 +144,7 @@ class GBFSLogCollector:
                     if operator_name not in metrics:
                         metrics[operator_name] = {}
                     # fetching a feed case
-                    feed_name = line.split('feed":"')[1].split('"')[0]
+                    feed_name = line.split(feed_marker, 1)[1].split('"', 1)[0]
                     if feed_name in ["vehicle_status", "free_bike_status"]:
                         feed_name = "main"
                     else:
